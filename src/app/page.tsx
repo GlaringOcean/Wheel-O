@@ -1,103 +1,132 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+// Menghapus import { useRouter } karena menyebabkan error kompilasi
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+const LandingPage = () => {
+    // Menghapus penggunaan useRouter dan fungsi handleNavigateToAvailability
+
+    return (
+        <div className="min-h-screen bg-gray-50 font-sans">
+            {/* Navigasi Header */}
+            <header className="absolute top-0 left-0 right-0 z-10 flex justify-between items-center py-6 px-4 md:px-12 text-white">
+                <div className="text-3xl font-bold tracking-wider">Wheel-O</div>
+                <nav className="hidden md:flex space-x-8 text-sm font-semibold">
+                    <a href="/" className="hover:text-red-300 transition duration-150">HOME</a>
+                    <a href="/availability" className="hover:text-red-300 transition duration-150">KETERSEDIAAN</a>
+                    <a href="#" className="hover:text-red-300 transition duration-150">TESTIMONI</a>
+                    <a href="#" className="hover:text-red-300 transition duration-150">LAYANAN</a>
+                </nav>
+                <a 
+                  href="/availability" // Menggunakan link langsung
+                  className="hidden sm:block bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded transition duration-150"
+                >
+                  RENTAL SEKARANG
+                </a>
+            </header>
+
+            {/* Hero Section */}
+            <section 
+              className="relative h-[80vh] flex items-center justify-start px-4 md:px-12"
+              style={{
+                backgroundImage: "url('/Gemini_Generated_Image_ie1y2rie1y2rie1y.png')", 
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+              }}
+            >
+              <div className="absolute inset-0 bg-black/40 z-0"></div>
+              
+              <div className="relative z-10 text-white max-w-lg md:ml-10">
+                <h1 className="text-4xl md:text-6xl font-extrabold mb-4 leading-tight">
+                  Rental Kursi Roda Elektrik Terbaik
+                </h1>
+                <p className="text-lg md:text-xl mb-8">
+                  Dapatkan mobilitas maksimal dengan layanan sewa harian/mingguan di berbagai lokasi.
+                </p>
+                <a 
+                  href="/availability" // Menggunakan link langsung
+                  className="inline-block bg-white text-gray-800 hover:bg-gray-100 font-semibold py-3 px-6 border border-gray-400 rounded transition duration-150"
+                >
+                  CEK KETERSEDIAAN SEKARANG
+                </a>
+            </div>
+            </section>
+
+            {/* Feature Section (Sederhana) */}
+            <section className="bg-white py-16 px-4 md:px-12">
+              <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+                {[1].map(i => (
+                    <div key={i} className="flex flex-col items-center text-center">
+                        <div className="w-full h-52 mb-5 rounded-lg overflow-hidden border border-gray-200 shadow-md">
+                            <img src={`\Gemini_Generated_Image_mezq84mezq84mezq.png`} alt={`Fitur ${i}`} className="w-full h-full object-cover" /> 
+                        </div>
+                        <h3 className="text-xl font-bold mb-2 text-gray-800">Keunggulan #{i}</h3>
+                        <p className="text-gray-600 mb-4">Mobilitas tanpa batas dan layanan purna jual yang cepat.</p>
+                        <button className="text-red-500 hover:text-red-700 font-semibold py-2 px-4 border border-red-500 hover:border-red-700 rounded transition duration-150 w-full">
+                            LIHAT DETAIL
+                        </button>
+                    </div>
+                ))}
+                {[2].map(i => (
+                    <div key={i} className="flex flex-col items-center text-center">
+                        <div className="w-full h-52 mb-5 rounded-lg overflow-hidden border border-gray-200 shadow-md">
+                            <img src={`/Gemini_Generated_Image_tk10fptk10fptk10.png`} alt={`Fitur ${i}`} className="w-full h-full object-cover" /> 
+                        </div>
+                        <h3 className="text-xl font-bold mb-2 text-gray-800">Keunggulan #{i}</h3>
+                        <p className="text-gray-600 mb-4">Mobilitas tanpa batas dan layanan purna jual yang cepat.</p>
+                        <button className="text-red-500 hover:text-red-700 font-semibold py-2 px-4 border border-red-500 hover:border-red-700 rounded transition duration-150 w-full">
+                            LIHAT DETAIL
+                        </button>
+                    </div>
+                ))}
+                {[3].map(i => (
+                    <div key={i} className="flex flex-col items-center text-center">
+                        <div className="w-full h-52 mb-5 rounded-lg overflow-hidden border border-gray-200 shadow-md">
+                            <img src={`\image.png`} alt={`Fitur ${i}`} className="w-full h-full object-cover" /> 
+                        </div>
+                        <h3 className="text-xl font-bold mb-2 text-gray-800">Keunggulan #{i}</h3>
+                        <p className="text-gray-600 mb-4">Mobilitas tanpa batas dan layanan purna jual yang cepat.</p>
+                        <button className="text-red-500 hover:text-red-700 font-semibold py-2 px-4 border border-red-500 hover:border-red-700 rounded transition duration-150 w-full">
+                            LIHAT DETAIL
+                        </button>
+                    </div>
+                ))}
+              </div>
+            </section>
+            
+            {/* --- BAGIAN BARU: MAP LOKASI --- */}
+            <section className="py-16 px-4 md:px-12 bg-gray-100">
+                <div className="max-w-7xl mx-auto text-center">
+                    <h2 className="text-4xl font-extrabold text-gray-800 mb-4">Temukan Titik Peminjaman Kami</h2>
+                    <p className="text-lg text-gray-600 mb-10">Klik peta untuk melihat ketersediaan unit di lokasi-lokasi ini.</p>
+                    <br></br>
+                    
+                    <a href="/availability" className="inline-block w-full rounded-xl overflow-hidden shadow-2xl border-4 border-white transition duration-300 hover:scale-[1.01] cursor-pointer">
+                        <div className="relative w-full h-[500px] bg-blue-100">
+                            {/* Gambar Peta Placeholder */}
+                            <img 
+                                src="https://placehold.co/1200x500/AEC9FF/1A1A1A?text=PETA+JABODETABEK+DENGAN+TITIK+LOKASI" 
+                                alt="Peta Lokasi WheelGo" 
+                                className="w-full h-full object-cover" 
+                            />
+                            
+                            {/* Placeholder Markers (Titik Lokasi) */}
+                            {/* Titik 1: Mall Grand Indonesia */}
+                            <div title="Mall Grand Indonesia" className="absolute top-[40%] left-[35%] w-5 h-5 bg-red-600 rounded-full border-2 border-white animate-pulse" />
+                            {/* Titik 2: Dufan */}
+                            <div title="Dufan Ancol" className="absolute top-[35%] left-[45%] w-5 h-5 bg-red-600 rounded-full border-2 border-white animate-pulse" />
+                            {/* Titik 3: Bandara Soetta */}
+                            <div title="Bandara Soetta (T3)" className="absolute top-[55%] left-[20%] w-5 h-5 bg-red-600 rounded-full border-2 border-white animate-pulse" />
+                            {/* Titik 4: Ragunan */}
+                            <div title="Kebun Binatang Ragunan" className="absolute top-[65%] left-[40%] w-5 h-5 bg-red-600 rounded-full border-2 border-white animate-pulse" />
+                            {/* Titik 5: Stasiun Gambir */}
+                            <div title="Stasiun Kereta Gambir" className="absolute top-[50%] left-[40%] w-5 h-5 bg-red-600 rounded-full border-2 border-white animate-pulse" />
+                        </div>
+                    </a>
+                </div>
+            </section>
+            {/* --- AKHIR BAGIAN MAP LOKASI --- */}
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
-  );
+    );
 }
+
+export default LandingPage;
