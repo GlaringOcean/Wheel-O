@@ -1,4 +1,4 @@
-mport mongoose from "mongoose";
+import mongoose from "mongoose";
 
 // --- GLOBAL DECLARATION MERGING UNTUK NEXT.JS ---
 declare global {
